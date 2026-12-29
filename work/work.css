@@ -22,7 +22,6 @@ figure + figure, .pair + figure, figure + .pair { margin-top: 20px; }
 
 .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; gap: 5vw; margin-top: 20px; padding: 100px 56px; }
 .phones img { border-radius: 26px; }
-.north .phones { background: #cfc8ba; }
 .signal .phones { background: #8f2412; }
 .kallbad .phones { background: #0b3a45; }
 .form .phones { background: #a9a9a4; }

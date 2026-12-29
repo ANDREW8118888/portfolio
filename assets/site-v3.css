@@ -11,7 +11,7 @@
 @media (max-width:380px){.about-section{overflow-x:clip;overflow-clip-margin:0}}
 
 .works-title{letter-spacing:-.055em;margin-bottom:58px;font-size:clamp(50px,5.7vw,98px);font-weight:500;line-height:1.03}
-.works{grid-template-columns:1fr 1fr;gap:64px 24px;display:grid}
+.works{grid-template-columns:repeat(3,1fr);gap:64px 24px;display:grid}
 .works img{width:100%;height:auto}
 .works p{justify-content:space-between;gap:16px;padding-top:16px;font-size:16px;line-height:1.4;display:flex}
 .works strong{font-weight:500}
