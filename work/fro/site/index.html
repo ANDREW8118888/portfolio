@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d5a3f">
+<title>Frö, flowers that spell your name</title>
+<meta name="description" content="Frö is a seed shop. Write a name and it grows into a flower, one petal for every letter.">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="field">
+<header><a href="#top">Frö</a><nav aria-label="Main"><a href="#petals">Petals</a><a href="#packet">Packet</a><a href="#shelf">Shelf</a><a href="#meadow">Meadow</a></nav></header>
+
+<main id="top">
+<section class="sow">
+  <h1><label for="name">Write a name. It grows into a flower.</label></h1>
+  <p id="read" aria-live="polite"></p>
+  <svg id="big" aria-hidden="true"></svg>
+  <input id="name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+</section>
+
+<section id="petals" class="petals">
+  <div>
+    <h2>Every letter is a petal</h2>
+    <p>Each petal borrows something from its letter. O is round, Y splits in two, W has three teeth. Consonants take one colour and vowels the other. The name goes round clockwise from the top, so once you know the petals you can read the flower.</p>
+    <p>Press a petal to add it to the name.</p>
+    <svg id="small" viewBox="-130 -130 260 260" aria-hidden="true"></svg>
+  </div>
+  <ol id="alphabet"></ol>
+</section>
+</div>
+
+<section id="packet" class="packet">
+  <div id="front"></div>
+  <div id="back"></div>
+  <div class="text">
+    <h2>A packet for <span class="who"></span></h2>
+    <p>Print it on one sheet of paper, cut it out, fold it, and glue the edges. Then fill it with seeds you have picked yourself. Marigolds and poppies are easy to begin with.</p>
+    <button id="print" type="button">Print the packet</button>
+  </div>
+</section>
+
+<section id="shelf" class="shelf">
+  <h2>Some words have flowers too</h2>
+  <ul id="words"></ul>
+</section>
+
+<section id="meadow" class="meadow">
+  <div class="over">
+    <h2>The meadow</h2>
+    <p>Everyone who has worked here grows in it. Choose a flower to see who it is.</p>
+    <button id="plant" type="button">Plant <span class="who"></span></button>
+    <button id="dig" type="button">Dig up mine</button>
+  </div>
+  <svg id="ground" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
+  <span id="tag" aria-hidden="true"></span>
+</section>
+</main>
+
+<footer>
+  <p>You find us on Saturdays from nine to two, on Hoppets torg in Jönköping. Bring a name.</p>
+  <p>Frö is a fictional shop. What you write and plant stays in your own browser. Concept website by <a href="../../../">Haoan Shi</a>.</p>
+</footer>
+
+<div id="sheet" aria-hidden="true"></div>
+<script src="flower.js"></script>
+<script src="packet.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
