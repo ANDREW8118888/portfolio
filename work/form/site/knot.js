@@ -58,7 +58,7 @@ function outline(view, angle) {
       }
     }
     // Close the loop when it is visible where it begins
-    if (run && lines.length) { const at = lines.find(l => Math.hypot(l[0][0] - run[run.length - 1][0], l[0][1] - run[run.length - 1][1]) < .08); if (at) run.push(at[0]); }
+    if (run && lines.length) { const at = lines.find(l => Math.hypot(l[0][0] - run[run.length - 1][0], l[0][1] - run[run.length - 1][1]) < .2); if (at) run.push(at[0]); }
   }
   const long = l => l.reduce((t, q, i) => i ? t + Math.hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1]) : 0, 0);
   return { lines: lines.filter(l => long(l) > .12), box, axis: p };
