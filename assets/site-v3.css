@@ -18,4 +18,4 @@
 .works span{color:#a3a99b;text-align:right}
 .works a:hover strong{text-underline-offset:.25em;text-decoration:underline;text-decoration-thickness:1px}
 @media (max-width:760px){.works-title{margin-bottom:32px;font-size:46px}.works{grid-template-columns:1fr;gap:40px}.works p{padding-top:12px}}
-.contact-main h2 em{letter-spacing:inherit;font-family:inherit;font-style:normal;font-weight:inherit}
+.hero h1 em,.section-heading h2 em,.contact-main h2 em{letter-spacing:inherit;font-family:inherit;font-style:normal;font-weight:inherit}
