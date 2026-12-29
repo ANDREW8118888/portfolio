@@ -1,0 +1,33 @@
+// The station's day. "loud" runs from 0 to 1 and sets both the sound level and the lettering.
+// Music: beats per minute, a chord for every bar (semitones above the root) and one pattern per instrument.
+// In a pattern each character is a sixteenth note: x is a hit, o is a soft hit.
+const programmes = [
+  { id: 'slow-hours', name: 'Slow Hours', from: 0, to: 6, loud: .06, host: 'Nils Holm',
+    about: 'Long pieces, few words. Made for people who work at night and people who cannot sleep.',
+    songs: [['Harbour, No Wind', 'Ina Moberg', '11.20'], ['Second Blanket', 'Tolv Rum', '8.05'], ['Fridge in the Next Room', 'P. Aalto', '14.32'], ['Four Fifteen', 'Ina Moberg', '9.48']],
+    bpm: 56, root: 45, chords: [[0, 7, 12, 16, 19], [-4, 3, 8, 15, 19], [-7, 5, 9, 12, 21], [-5, 2, 7, 14, 17]], pad: 1 },
+  { id: 'first-light', name: 'First Light', from: 6, to: 9, loud: .28, host: 'Sara Wik',
+    about: 'Weather, bus times and one song you already know. The volume goes up a little every half hour.',
+    songs: [['Porridge Again', 'The Lodgers', '2.51'], ['Bus 101', 'Karin & Per', '3.14'], ['Light Under the Door', 'Majken', '4.02'], ['Yes, It Rained', 'The Lodgers', '2.37']],
+    bpm: 84, root: 50, chords: [[0, 4, 7, 11], [-3, 4, 7, 12], [-7, 0, 5, 9], [-5, 2, 7, 11]], pad: .35, keys: 'x..o..x...o.x...', hat: '..o...o...o...o.' },
+  { id: 'desk-radio', name: 'Desk Radio', from: 9, to: 12, loud: .46, host: 'Omar Said',
+    about: 'Steady and without singing, so you can write an email to it. Omar speaks once an hour, for one minute.',
+    songs: [['Tab Forty', 'Office Plant', '6.10'], ['Reply Later', 'Lund & Lund', '5.44'], ['Lift Music, Honestly', 'Office Plant', '4.58'], ['Nine to Ten', 'Rutger', '7.21']],
+    bpm: 104, root: 48, chords: [[0, 3, 7, 10], [0, 3, 7, 10], [5, 8, 12, 15], [3, 7, 10, 14]], pad: .3, keys: '..x..x....x..o..', bass: 'x.....x...x.....', kick: 'x...x...x...x...', hat: '..x...x...x...x.' },
+  { id: 'long-lunch', name: 'Long Lunch', from: 12, to: 15, loud: .6, host: 'Bea Forsell',
+    about: 'Bea cooks in the studio. You hear the onions. Guests bring one record and have to explain it.',
+    songs: [['Two More Plates', 'Orkester Söder', '3.40'], ['Lemon, Then Salt', 'Duo Miranda', '4.16'], ['Nobody Washed Up', 'Orkester Söder', '3.22'], ['Terrace', 'Paolo Ek', '5.03']],
+    bpm: 96, root: 52, chords: [[0, 4, 7, 11, 14], [-2, 5, 9, 12, 14], [-5, 2, 5, 9, 14], [0, 4, 7, 9, 14]], pad: .15, keys: 'x..x..x...x.x...', bass: 'x..xx..xx..xx..x', kick: 'x..xx..xx..xx..x', snare: '...o..o....o..o.', hat: 'xoxoxoxoxoxoxoxo' },
+  { id: 'early-takes', name: 'Early Takes', from: 15, to: 18, loud: .76, host: 'Leo Brandt',
+    about: 'Only first recordings. Leo plays every demo that is sent in, from start to end, in the order it arrived.',
+    songs: [['demo_final_2', 'Hedda, 17', '3.09'], ['Garage, Sunday', 'Kabel', '2.12'], ['I Sing This Too High', 'Amir', '3.51'], ['Untitled With Dog', 'Kabel', '1.58']],
+    bpm: 132, root: 45, chords: [[0, 3, 7], [-4, 3, 8], [3, 7, 10], [-2, 5, 10]], pad: .2, keys: 'x...x.x...x.x...', bass: '..x..x....x..x..', kick: 'x.....x...x.....', snare: '....x.......x..o', hat: 'x.xxx.x.x.xxx.x.' },
+  { id: 'kitchen-disco', name: 'Kitchen Disco', from: 18, to: 22, loud: 1, host: 'Ada Lind',
+    about: 'Four hours for people who dance while something is in the oven. Ada takes requests until the rice is ready.',
+    songs: [['Turn the Rice Off', 'Mirrorball Annika', '5.55'], ['Wooden Spoon', 'Studio Tolvan', '6.20'], ['Socks on the Floor', 'Dansklubb 88', '4.47'], ['Extra Cheese (Long Version)', 'Mirrorball Annika', '8.13']],
+    bpm: 118, root: 45, chords: [[0, 3, 7, 10], [5, 8, 12, 15], [-2, 5, 8, 12], [3, 7, 10, 14]], pad: .25, keys: '..x...x..x....x.', bass: 'x.x.x.x.x.x.x.xx', octave: 1, kick: 'x...x...x...x...', snare: '....x.......x...', hat: 'o.x.o.x.o.x.o.xo' },
+  { id: 'after-hours', name: 'After Hours', from: 22, to: 24, loud: .38, host: 'Yuki Dahl',
+    about: 'One long mix that never quite starts. The last record is always the one Nils begins with.',
+    songs: [['Last Tram', 'Vera Oskarsson', '9.30'], ['Coat Check', 'N. O. R. R.', '7.42'], ['Still Two People Here', 'Vera Oskarsson', '10.15'], ['Lights, Please', 'Rutger', '6.36']],
+    bpm: 122, root: 43, chords: [[0, 3, 7, 10], [0, 3, 7, 10], [0, 3, 7, 10], [-2, 3, 7, 10]], pad: .55, keys: '...x......x.....', bass: '..x...x...x..xx.', kick: 'x...x...x...x...', hat: '..o...o...o...oo' },
+];

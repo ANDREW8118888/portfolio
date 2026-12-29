@@ -1,0 +1,129 @@
+@font-face { font-family: Caslon; src: url(fonts/caslon-display.woff2); font-display: swap; }
+@font-face { font-family: Hanken; src: url(fonts/hanken-grotesk.woff2); font-weight: 100 900; font-display: swap; }
+
+:root { --ivory: #f3efe5; --stone: #ddd6c8; --forest: #18302a; --copper: #b8643e; --edge: 48px; --gap: 96px; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { background: var(--ivory); color: var(--forest); font: 400 17px/1.6 Hanken, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+header a:hover, .credit a { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+h1, h2 { font-family: Caslon, serif; font-weight: 400; }
+h2 { font-size: clamp(34px, 3.5vw, 54px); line-height: 1.08; letter-spacing: -.005em; text-wrap: balance; }
+
+/* The needle: always from the top edge, on the axis of the page. Pictures pass in front of it. */
+#needle { position: fixed; z-index: 0; top: 0; left: calc(50% - 1px); width: 2px; height: 30vh; background: var(--copper); }
+main > *, footer, header { position: relative; }
+.full, .viewer, .sill figure { position: relative; z-index: 1; }
+
+header { z-index: 2; display: flex; justify-content: space-between; padding: 28px var(--edge); }
+header nav { display: flex; gap: 28px; }
+
+.opening { height: calc(100svh - 84px); min-height: 560px; }
+.opening h1 { position: absolute; inset: calc(30vh - 84px + 4vh) 0 auto; text-align: center; font-size: clamp(84px, 17vw, 270px); line-height: .85; letter-spacing: .012em; text-transform: uppercase; }
+.opening p { position: absolute; left: calc(50% + var(--gap) / 2); bottom: 48px; max-width: 27em; padding-right: var(--edge); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); padding-inline: var(--edge); }
+
+.house { padding-top: 150px; }
+.house p { max-width: 32em; }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-top: 40px; max-width: 32em; }
+dt { color: #18302ab8; font-size: 15px; }
+
+.viewer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 0; margin-top: 110px; background: var(--stone); }
+.plan { position: relative; padding: 0 48px 40px; display: flex; align-items: flex-end; overflow: hidden; }
+.plan p { position: absolute; left: 48px; top: 26px; }
+.plan svg { width: 100%; height: auto; overflow: visible; display: block; }
+.wall { fill: var(--forest); }
+.glass { fill: var(--stone); stroke: var(--forest); stroke-width: 3; }
+.thin { fill: none; stroke: var(--forest); stroke-width: 3; }
+.furn { fill: #eae4d7; stroke: var(--forest); stroke-width: 3; }
+.dash { fill: none; stroke: var(--forest); stroke-width: 2.5; stroke-dasharray: 9 8; }
+.room { font: 400 31px Hanken, sans-serif; fill: var(--forest); }
+.pin { stroke: var(--copper); stroke-width: 6; }
+.view { cursor: pointer; outline: 0; }
+.view path { pointer-events: none; fill: var(--copper); fill-opacity: 0; transition: fill-opacity .35s; }
+.view circle { fill: var(--stone); stroke: var(--copper); stroke-width: 6; transition: fill .2s; }
+.view .hit { fill: transparent; stroke: none; }
+.view:hover path { fill-opacity: .16; }
+.view[aria-pressed=true] path { fill-opacity: .34; }
+.view[aria-pressed=true] circle:not(.hit), .view:hover circle:not(.hit) { fill: var(--copper); }
+.view:focus-visible circle:not(.hit) { stroke: var(--forest); fill: var(--copper); }
+.photo { display: flex; flex-direction: column; }
+#photos { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #c9c1b1; }
+#photos img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s; }
+#photos img.on { opacity: 1; }
+figcaption { display: grid; grid-template-columns: 9em 1fr; gap: 24px; padding: 22px 48px 30px 28px; min-height: 104px; }
+figcaption strong { font-weight: 600; }
+figcaption span { max-width: 34em; }
+
+.sill { padding-top: 150px; padding-bottom: 150px; align-items: end; }
+.sill p { margin-top: 28px; max-width: 29em; }
+
+.materials .split { padding-top: 90px; }
+.materials img { max-height: 92vh; object-fit: cover; }
+table { width: 100%; border-collapse: collapse; text-align: left; align-self: start; }
+th, td { font-weight: 400; padding: 17px 12px 17px 0; vertical-align: top; line-height: 1.4; }
+tbody tr { border-top: 1px solid #18302a40; }
+thead th { padding-top: 0; font-size: 15px; color: #18302ab8; }
+tbody th { width: 42%; }
+td i { display: block; height: 40px; margin-bottom: 9px; box-shadow: inset 0 0 0 1px #18302a14; }
+
+.others { padding: 160px var(--edge) 0; }
+.others ul { list-style: none; padding: 0; margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 48px; }
+.others svg { width: 100%; height: 250px; display: block; }
+.others strong { display: block; font-weight: 600; margin-top: 26px; }
+
+.studio { padding-top: 170px; padding-bottom: 170px; }
+.studio p { max-width: 32em; }
+ol { list-style: none; padding: 0; margin-top: 44px; max-width: 36em; }
+ol li { display: grid; grid-template-columns: 7em 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid #18302a40; }
+ol span { font-weight: 600; }
+
+/* The needle reaches the ground here, right above the phone number */
+footer { background: var(--forest); color: var(--ivory); min-height: 100svh; display: flex; flex-direction: column; z-index: 1; }
+footer::before { content: ""; width: 2px; background: var(--copper); flex: 1; min-height: 240px; align-self: center; }
+.phone { font: 400 clamp(46px, 9.4vw, 150px)/1 Caslon, serif; text-align: center; margin: 4vh 0 12vh; font-variant-numeric: lining-nums; }
+.phone:hover { color: #e2a686; }
+footer .split p:first-child { text-align: right; justify-self: end; max-width: 20em; }
+.credit { padding: 64px var(--edge) 32px; font-size: 15px; text-align: center; color: #f3efe5c4; }
+
+@media (max-width: 1000px) { .others ul { grid-template-columns: 1fr 1fr; row-gap: 56px; } .viewer { grid-template-columns: 1fr; } .plan { padding: 0 var(--edge) 40px; max-width: 620px; margin-inline: auto; width: 100%; } .photo { order: -1; } .viewer { padding-bottom: 0; } }
+
+@media (max-width: 760px) {
+  :root { --edge: 22px; }
+  body { font-size: 16px; }
+  /* One column: the axis moves to the left edge and the text hangs from it */
+  #needle { left: 22px; height: 24vh; }
+  header { padding-block: 20px; padding-left: 44px; }
+  header nav { gap: 18px; }
+  .opening { height: calc(100svh - 66px); min-height: 500px; }
+  .opening h1 { inset: 24vh 0 auto 41px; text-align: left; font-size: 23vw; }
+  .opening p { left: 44px; bottom: 36px; }
+  .split { grid-template-columns: 1fr; row-gap: 28px; padding-left: 44px; }
+  .house, .others { padding-top: 88px; }
+  .others { padding-left: 44px; }
+  .viewer { margin-top: 60px; }
+  .plan { padding-bottom: 32px; }
+  .plan p { left: 22px; top: 8px; }
+  .room { font-size: 46px; }
+  .view circle:not(.hit) { r: 24px; }
+  figcaption { grid-template-columns: 1fr; gap: 4px; padding: 16px 22px 26px; min-height: 150px; }
+  .sill { padding: 0; margin-top: 0; }
+  .sill > div { padding: 0 22px 0 44px; }
+  .sill h2 { margin-top: 20px; }
+  .materials { padding-top: 88px; }
+  .materials .split { padding-top: 48px; }
+  .others ul { margin-top: 40px; column-gap: 20px; }
+  .others svg { height: 170px; }
+  .studio { padding-top: 96px; padding-bottom: 96px; }
+  ol li { grid-template-columns: 1fr; gap: 2px; }
+  footer::before { align-self: flex-start; margin-left: 22px; }
+  .phone { text-align: left; margin-left: 22px; font-size: 13.4vw; }
+  footer .split { padding-left: 22px; row-gap: 14px; }
+  footer .split p:first-child { text-align: left; justify-self: start; }
+  .credit { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

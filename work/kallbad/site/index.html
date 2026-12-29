@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kallbad, water temperature in Lake Vättern</title>
+<meta name="description" content="How cold is Lake Vättern today, and on any other day of the year?">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="surface">
+  <div id="chart" role="slider" tabindex="0" aria-label="Day of the year" aria-valuemin="0" aria-valuemax="364"></div>
+  <header><strong>Kallbad</strong><nav aria-label="Main"><a href="#depth">Depth</a><a href="#towns">Towns</a><a href="#swims">Your swims</a></nav></header>
+  <div class="reading">
+    <div>
+      <label class="town"><span class="hidden">Town</span><select id="town"></select></label>
+      <h1 id="degrees" aria-live="polite"></h1>
+    </div>
+    <div class="aside"><p class="date"></p><p id="advice"></p><p id="sunset"></p></div>
+  </div>
+</section>
+
+<main>
+  <div class="bar"><label><span class="date"></span><input type="range" min="0" max="364" aria-label="Day of the year"></label><strong class="deg"></strong></div>
+
+  <section id="depth" class="depth">
+    <h2>Further down</h2>
+    <div class="column"><svg id="profile" aria-hidden="true"></svg><ol id="levels"></ol></div>
+  </section>
+
+  <section id="towns" class="towns">
+    <h2>Around the lake</h2>
+    <div class="around">
+      <svg id="map" viewBox="-90 -20 420 600" role="img" aria-label="Map of Lake Vättern with eight towns"></svg>
+      <ol id="list"></ol>
+    </div>
+  </section>
+
+  <section id="swims" class="swims">
+    <h2>Your swims</h2>
+    <div>
+      <form id="form">
+        <p>Save a swim in <span class="where"></span> on <span class="date"></span>, <span class="deg"></span>.</p>
+        <label>Minutes in the water <input id="minutes" type="number" inputmode="numeric" min="1" max="180" value="5" required></label>
+        <button>Save</button>
+      </form>
+      <ul id="log"></ul>
+      <p id="total"></p>
+    </div>
+  </section>
+
+  <section class="before">
+    <h2>Before you get in</h2>
+    <div>
+      <p>Do not swim alone when the water is below ten degrees. Walk in, do not dive, and keep breathing out until your breath is calm.</p>
+      <p>Your hands stop working before you feel tired. Get out while you can still do up a button, and dress before you drink anything warm.</p>
+      <p>Vättern can lose several degrees overnight, when wind pushes the warm water to the other shore. Yesterday’s number is not today’s.</p>
+    </div>
+  </section>
+</main>
+
+<footer><p>All temperatures on this page are made-up sample data. Do not plan a swim with them. Swims are saved only in your own browser.</p><p>Concept website by <a href="../../../">Haoan Shi</a>.</p></footer>
+
+<script src="lake.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

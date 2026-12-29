@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North, interior architecture</title>
+<meta name="description" content="North is a small interior studio in Jönköping. We plan rooms around daylight.">
+<link rel="preload" href="fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="needle" aria-hidden="true"></div>
+
+<header>
+  <nav aria-label="Main"><a href="#house">Houses</a><a href="#materials">Materials</a><a href="#studio">Studio</a></nav>
+  <a href="#contact">Contact</a>
+</header>
+
+<main>
+<section class="opening">
+  <h1>North</h1>
+  <p>Interior architecture for houses around Lake Vättern. We begin every plan by finding north, because that is where the calm light comes from.</p>
+</section>
+
+<figure class="full"><img src="img/bench.webp" width="1800" height="1200" alt="Living room with a long pine bench under a wide window facing the lake"></figure>
+
+<section id="house" class="house">
+  <div class="split">
+    <h2>House in Gränna</h2>
+    <div>
+      <p>A plain house from 1958, on a slope above the lake. The rooms were good but the furniture stood in front of the view. We kept the walls, moved one door, and gave each room one long piece of furniture that belongs to a window.</p>
+      <dl>
+        <div><dt>Area</dt><dd>122 m²</dd></div>
+        <div><dt>Built</dt><dd>1958</dd></div>
+        <div><dt>Interior</dt><dd>2025</dd></div>
+        <div><dt>Joinery</dt><dd>Pine, made on site</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="viewer">
+    <div class="plan" id="plan"><p>Choose a viewpoint</p></div>
+    <figure class="photo">
+      <div id="photos" aria-live="polite"></div>
+      <figcaption><strong id="viewname"></strong><span id="viewtext"></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="split sill">
+  <figure><img src="img/sill.webp" width="1100" height="1375" loading="lazy" alt="Green vase and a small bowl on a deep window sill, with the lake behind"></figure>
+  <div>
+    <h2>The sill is 36 centimetres deep</h2>
+    <p>Old outer walls are thick. Instead of hiding that depth we lined it with pine, so the window became a shelf. In winter it holds plants. In summer it is where people sit.</p>
+  </div>
+</section>
+
+<section id="materials" class="materials">
+  <figure class="full"><img src="img/materials.webp" width="1500" height="1000" loading="lazy" alt="Samples of pine, green painted wood, limestone, copper, wool and plaster on a stone table"></figure>
+  <div class="split">
+    <h2>Five materials, chosen for how they age</h2>
+    <table>
+      <thead><tr><th scope="col">Material</th><th scope="col">New</th><th scope="col">In ten years</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Pine, washed with soap</th><td><i style="background:#e2cba8"></i>Pale</td><td><i style="background:#cfa873"></i>Honey</td></tr>
+        <tr><th scope="row">Copper, untreated</th><td><i style="background:#c47f5c"></i>Bright</td><td><i style="background:#6f4a38"></i>Brown</td></tr>
+        <tr><th scope="row">Limestone from Borghamn</th><td><i style="background:#cbc4b6"></i>Matt</td><td><i style="background:#b9b1a1"></i>Polished by hands</td></tr>
+        <tr><th scope="row">Linseed oil paint</th><td><i style="background:#1f4238"></i>Deep green</td><td><i style="background:#40594d"></i>Chalky green</td></tr>
+        <tr><th scope="row">Lime plaster</th><td><i style="background:#efe9dc"></i>White</td><td><i style="background:#e6dcc7"></i>Warm white</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="others">
+  <h2>Other houses</h2>
+  <ul id="others"></ul>
+</section>
+
+<section id="studio" class="split studio">
+  <h2>Studio</h2>
+  <div>
+    <p>We are Elin Berg and Jonas Ek, an interior architect and a joiner. We take on three houses a year, so that the one who draws the bench is also there when it is fitted.</p>
+    <ol>
+      <li><span>Visit</span>We come twice, once in the morning and once in the evening, and note where the light falls.</li>
+      <li><span>Drawings</span>You get one plan, not three options. We change it together until it is right.</li>
+      <li><span>Samples</span>Every material stays in your house for two weeks before you decide.</li>
+      <li><span>Building</span>Jonas builds. Most houses take ten to fourteen weeks.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <a class="phone" href="tel:+46701740621">070-174 06 21</a>
+  <div class="split">
+    <p>Call Elin on weekdays between eight and four.</p>
+    <p>Jönköping<br>57° 47′ N, 14° 10′ E</p>
+  </div>
+  <p class="credit">North is a fictional studio. Concept website by <a href="../../../">Haoan Shi</a>.</p>
+</footer>
+<script src="plan.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
