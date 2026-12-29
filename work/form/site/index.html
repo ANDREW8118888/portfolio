@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form, a sculpture without a front</title>
+<meta name="description" content="A closed knot, 24 centimetres tall, in steel, plaster or lacquer. Thirty-six numbered pieces in each material.">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-material="steel">
+<header>
+  <a href="#top"><strong>Form</strong></a>
+  <nav aria-label="Main"><a href="#drawing">Drawing</a><a href="#fronts">All fronts</a><a href="#materials">Materials</a></nav>
+  <button id="open" type="button">Bag <span id="count">0</span></button>
+</header>
+
+<main id="top">
+<section class="stage">
+  <h1>It has no front.<br>You choose one.</h1>
+  <canvas id="turn" width="720" height="720" role="slider" tabindex="0" aria-label="Turn the sculpture" aria-valuemin="1" aria-valuemax="36"></canvas>
+  <div class="buy">
+    <p id="piece"></p>
+    <p id="price"></p>
+    <button id="add" type="button"></button>
+  </div>
+  <fieldset id="choice"><legend class="hidden">Material</legend></fieldset>
+  <ol id="ruler" aria-hidden="true"></ol>
+</section>
+
+<section class="words">
+  <p>Form is one line, 128 centimetres long, knotted and joined to itself. It stands on any of its sides and looks like a different object from every direction.</p>
+  <p>So we do not decide how it should face the room. Turn it until you like it. The number at the bottom is your piece, and it is engraved underneath, facing you. Every number is sold once in each material.</p>
+</section>
+
+<section id="drawing" class="drawing">
+  <svg id="sheet" role="img" aria-label="Line drawing of the piece from the front, from the side and from above, with measurements in centimetres"></svg>
+  <p>Centimetres. The drawing turns with the piece, and so do its measurements. Drag it.</p>
+</section>
+
+<section id="fronts" class="fronts">
+  <h2>Thirty-six fronts in <span class="material"></span></h2>
+  <ol id="contact"></ol>
+</section>
+
+<section id="materials" class="materials"></section>
+
+<section class="facts">
+  <h2>Good to know</h2>
+  <dl>
+    <div><dt>Where it can stand</dt><dd>On a shelf at least 26 centimetres deep. Steel can live outdoors. Plaster cannot.</dd></div>
+    <div><dt>How it arrives</dt><dd>In a wooden box that opens on the side you chose.</dd></div>
+    <div><dt>How to clean it</dt><dd>A dry brush. Never polish the steel, it loses its grain.</dd></div>
+    <div><dt>If it breaks</dt><dd>Send it back. We repair it, and the number stays yours.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer><p>Form is a fictional product and nothing here is for sale. Images made in Blender. Concept website by <a href="../../../">Haoan Shi</a>.</p></footer>
+
+<dialog id="bag" aria-labelledby="bagtitle">
+  <h2 id="bagtitle">Bag</h2>
+  <ul id="items"></ul>
+  <p id="sum"></p>
+  <button id="order" type="button">Order</button>
+  <button id="close" type="button">Close</button>
+</dialog>
+
+<script src="knot.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
