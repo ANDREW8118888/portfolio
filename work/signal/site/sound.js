@@ -1,6 +1,6 @@
 // A small band made of oscillators and noise. No recordings are used.
 const band = (() => {
-  let ctx, master, meter, room, noise, timer, show, step = 0, next = 0, level = .7;
+  let ctx, master, meter, room, noise, timer, show, step = 0, next = 0, begun = 0, level = .7;
   const hz = n => 440 * 2 ** ((n - 69) / 12);
 
   function build() {
@@ -61,11 +61,15 @@ const band = (() => {
   return {
     get on() { return !!timer; },
     get meter() { return meter; },
+    // Which sixteenth of the bar you are hearing now
+    get column() { return timer ? Math.max(0, Math.floor((ctx.currentTime - begun) / (15 / show.bpm))) % 16 : -1; },
+    // The noise between two stations
+    crackle(amount) { if (timer) hiss(ctx.currentTime, .16, amount * level, 'bandpass', 1400 + Math.random() * 2200); },
     async play(p) {
       if (!ctx) build();
       show = p; step = 0;
       await ctx.resume();
-      next = ctx.currentTime + .08; clearInterval(timer); timer = setInterval(plan, 60); plan(); fade(target(), .05);
+      begun = next = ctx.currentTime + .08; clearInterval(timer); timer = setInterval(plan, 60); plan(); fade(target(), .05);
     },
     stop() { clearInterval(timer); timer = null; if (ctx) fade(0, .08); },
     volume(v) { level = v; if (timer) fade(target(), .03); },

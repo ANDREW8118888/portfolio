@@ -1,185 +1,177 @@
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-
-// ---------- Lettering ----------
-// One number, 0 to 1, takes a letter from thin and narrow to black and wide
-const cut = u => `"wdth" ${(62 + 63 * u).toFixed(1)}, "wght" ${Math.round(140 + 760 * u)}`;
-
-const STEPS = 8, widths = {};
-function measure(letters) {
-  const probe = document.createElement('div');
-  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:200px;line-height:1';
-  document.body.append(probe);
-  for (const c of new Set(letters)) {
-    if (widths[c]) continue;
-    widths[c] = Array.from({ length: STEPS + 1 }, (_, i) => {
-      const s = document.createElement('span');
-      s.textContent = c; s.style.display = 'inline-block'; s.style.fontVariationSettings = cut(i / STEPS);
-      probe.append(s);
-      return s.getBoundingClientRect().width / 200;
-    });
-  }
-  probe.remove();
-}
-function widthOf(c, u) {
-  const x = clamp(u, 0, 1) * STEPS, i = Math.min(STEPS - 1, Math.floor(x)), w = widths[c];
-  return w[i] + (w[i + 1] - w[i]) * (x - i);
-}
-
-const title = $('title');
-let lines = [], size = 100, energy = [];
-
-function setTitle(name) {
-  const words = name.toUpperCase().split(' ');
-  measure(words.join(''));
-  title.replaceChildren();
-  lines = words.map(w => {
-    const line = document.createElement('span'); line.className = 'line'; line.setAttribute('aria-hidden', 'true');
-    const letters = [...w].map(c => { const s = document.createElement('span'); s.textContent = c; line.append(s); return { c, s }; });
-    title.append(line);
-    return letters;
-  });
-  energy = lines.flat().map(() => 0);
-  fit();
-}
-
-// As large as the screen allows while the longest word still fits
-function fit() {
-  const w = title.clientWidth, tall = (innerHeight - (innerWidth > 760 ? 316 : 380)) / 2 / .795;
-  const longest = Math.max(...lines.map(l => l.reduce((a, { c }) => a + widthOf(c, .1), 0)));
-  size = Math.min(tall, w / longest);
-  title.style.fontSize = size + 'px';
-  letter();
-}
-
-// Every line always fills the page. When one letter grows, the others give way.
-function letter() {
-  const room = title.clientWidth / size - .002;
-  let n = 0;
-  for (const line of lines) {
-    const e = line.map(() => energy[n++]), mean = e.reduce((a, b) => a + b, 0) / e.length;
-    const total = k => line.reduce((a, { c }, i) => a + widthOf(c, k + e[i] - mean), 0);
-    let lo = -1, hi = 2;
-    for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; total(m) < room ? lo = m : hi = m; }
-    line.forEach(({ s }, i) => s.style.fontVariationSettings = cut(clamp(lo + e[i] - mean, 0, 1)));
-  }
-}
-
-// ---------- Each letter listens to its own part of the sound, from bass to treble ----------
-const peak = [], wave = $('wave'), pen = wave.getContext('2d');
-let spectrum, curve, reach = .1;
-function listen() {
-  const m = band.meter;
-  if (band.on && m) {
-    spectrum ||= new Uint8Array(m.frequencyBinCount); curve ||= new Uint8Array(1024);
-    m.getByteFrequencyData(spectrum);
-    const n = energy.length, bin = f => Math.round(f / (m.context.sampleRate / 2) * spectrum.length);
-    for (let i = 0; i < n; i++) {
-      const a = bin(45 * 200 ** (i / n)), b = Math.max(a + 1, bin(45 * 200 ** ((i + 1) / n)));
-      let v = 0; for (let k = a; k < b; k++) v = Math.max(v, spectrum[k] / 255);
-      peak[i] = Math.max(.12, (peak[i] || 0) * .996, v);
-      const want = (v / peak[i]) ** 3 * .9;
-      energy[i] += (want - energy[i]) * (want > energy[i] ? .5 : .13);
-    }
-    if (!calm.matches && title.getBoundingClientRect().bottom > 0) letter();
-  } else if (energy.some(e => e > .004)) { energy = energy.map(e => e * .85); letter(); }
-
-  if (wave.clientWidth) {
-    const w = wave.width = wave.clientWidth * devicePixelRatio, h = wave.height = wave.clientHeight * devicePixelRatio;
-    pen.strokeStyle = '#f1efec'; pen.lineWidth = 2 * devicePixelRatio; pen.beginPath();
-    if (band.on && m) { m.getByteTimeDomainData(curve); let top = .06; for (const c of curve) top = Math.max(top, Math.abs(c / 128 - 1)); reach = Math.max(top, reach * .98); for (let i = 0; i < 1024; i += 2) pen.lineTo(i / 1023 * w, h / 2 + (curve[i] / 128 - 1) / reach * (h / 2 - 3)); }
-    else { pen.moveTo(0, h / 2); pen.lineTo(w, h / 2); }
-    pen.stroke();
-  }
-  if (band.on || energy.some(e => e > .004)) requestAnimationFrame(listen); else running = false;
-}
-let running = false;
-const run = () => { if (!running) { running = true; requestAnimationFrame(listen); } };
+const icons = { play: 'M5 2.5 21 12 5 21.5z', stop: 'M4 4h16v16H4z' };
+const icon = (el, on) => el.querySelector('path').setAttribute('d', on ? icons.stop : icons.play);
 
 // ---------- Station time ----------
 function hourNow() {
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
   return +p.find(x => x.type === 'hour').value + p.find(x => x.type === 'minute').value / 60;
 }
-const live = () => { const h = hourNow(); return programmes.find(p => h >= p.from && h < p.to); };
-const clock = h => String(h % 24).padStart(2, '0') + '.00';
+const programmeAt = h => programmes.find(p => h >= p.from && h < p.to) || programmes[programmes.length - 1];
+const clock = h => String(h).padStart(2, '0') + '.00';
 
-// ---------- What is playing ----------
-let current = live(), followLive = true;
+// ---------- The dial is the day, from midnight to midnight ----------
+let live = true, at = hourNow(), current = programmeAt(at), level = .7;
+
+for (let h = 0; h <= 24; h++) {
+  $('scale').insertAdjacentHTML('beforeend', `<u class="${h % 3 ? '' : 'long'}" style="left:${h / .24}%"></u>${h % 3 ? '' : `<span style="left:${h / .24}%">${String(h).padStart(2, '0')}</span>`}`);
+}
+for (const p of programmes) {
+  p.part = document.createElement('s');
+  p.part.style.cssText = `left:${p.from / .24 + .4}%;width:${(p.to - p.from) / .24 - .8}%`;
+  $('scale').append(p.part);
+}
 
 function show() {
-  setTitle(current.name);
-  $('about').textContent = current.about;
-  const isLive = current === live();
-  $('now').textContent = isLive ? `On air until ${clock(current.to)}, with ${current.host}.` : `${current.from > hourNow() ? 'Yesterday' : 'Today'} at ${clock(current.from)}, with ${current.host}.`;
-  if (!isLive) {
-    const b = document.createElement('button'); b.className = 'back'; b.textContent = 'Back to live';
-    b.onclick = () => { current = live(); followLive = true; show(); if (band.on) band.play(current); };
-    $('now').append(b);
-  }
-  $('playing').textContent = current.name + (innerWidth > 760 ? ` with ${current.host}` : '');
-  state();
-}
-function state() {
-  const on = band.on;
+  const on = band.on, now = hourNow();
   document.body.classList.toggle('on', on);
-  document.querySelector('meta[name=theme-color]').content = on ? '#ee4426' : '#f1efec';
-  $('play').setAttribute('aria-label', on ? 'Stop' : 'Play');
-  $('play').querySelector('path').setAttribute('d', on ? 'M4 4h16v16H4z' : 'M5 2.5 21 12 5 21.5z');
-  title.setAttribute('aria-label', `${on ? 'Stop' : 'Play'} ${current.name}`);
+  $('show').textContent = current.name;
+  $('when').textContent = live ? `with ${current.host}, until ${clock(current.to)}` : `with ${current.host}, ${current.from > now ? 'yesterday' : 'today'} at ${clock(current.from)}`;
+  $('needle').style.left = at / .24 + '%';
+  $('dial').value = at;
+  $('dial').setAttribute('aria-valuetext', `${clock(Math.floor(at))}, ${current.name}`);
+  $('tuner').firstChild.style.transform = `rotate(${at * 30}deg)`;
+  $('tuner').setAttribute('aria-valuenow', at.toFixed(1)); $('tuner').setAttribute('aria-valuetext', current.name);
+  $('volume').firstChild.style.transform = `rotate(${level * 270 - 135}deg)`;
+  $('volume').setAttribute('aria-valuenow', Math.round(level * 100));
+  $('lamp').textContent = live ? 'On air' : 'Recording';
+
+  for (const b of [$('go'), $('power'), $('play')]) { icon(b, on); b.setAttribute('aria-label', on ? 'Stop' : live ? 'Listen live' : `Play ${current.name}`); }
+  $('powerword').textContent = on ? 'Stop' : 'Play';
+  // When you have tuned away from the live programme, the button takes you back
+  $('go').lastChild.textContent = !live ? 'Back to live' : on ? 'Stop' : 'Listen live';
+  if (!live) { icon($('go'), false); $('go').setAttribute('aria-label', 'Back to live'); }
+  $('playing').textContent = `${current.name} with ${current.host}`;
+
+  for (const p of programmes) {
+    p.part.className = p === current ? 'now' : '';
+    const playing = on && p === current;
+    p.li.classList.toggle('playing', playing);
+    icon(p.li.querySelector('.round'), playing);
+    p.li.querySelector('.round').setAttribute('aria-label', `${playing ? 'Stop' : 'Play'} ${p.name}`);
+    p.li.querySelector('time em').textContent = p === programmeAt(now) ? 'On now' : '';
+  }
   run();
 }
-async function tune(p) { current = p; followLive = p === live(); const started = band.play(p); show(); await started; state(); }
-const toggle = () => { if (band.on) { band.stop(); state(); } else tune(current); };
-title.onclick = toggle;
-$('play').onclick = toggle;
-$('volume').oninput = e => band.volume(e.target.value / 100);
 
-// ---------- Schedule ----------
-const list = $('schedule');
-const wobble = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+async function start() { const ready = band.play(current); show(); await ready; show(); }
+function stop() { band.stop(); show(); }
+const toggle = () => band.on ? stop() : start();
 
+function tune(h) {
+  at = clamp(h, 0, 23.99);
+  live = Math.abs(at - hourNow()) < .2;
+  const p = programmeAt(at), changed = p !== current;
+  current = p;
+  band.crackle(changed ? .5 : .1);
+  if (changed && band.on) band.play(p);
+  show();
+}
+function goLive() { live = true; at = hourNow(); current = programmeAt(at); start(); }
+
+$('go').onclick = () => live ? toggle() : goLive();
+$('power').onclick = $('play').onclick = toggle;
+$('dial').oninput = e => tune(+e.target.value);
+
+// ---------- Knobs turn with the hand: the angle around the middle is what counts ----------
+function knob(el, turn, step) {
+  let last;
+  const angle = e => { const b = el.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI; };
+  el.onpointerdown = e => { el.setPointerCapture(e.pointerId); last = angle(e); };
+  el.onpointermove = e => { if (last === undefined) return; const a = angle(e); turn(((a - last + 540) % 360) - 180); last = a; };
+  el.onpointerup = el.onpointercancel = () => last = undefined;
+  el.onkeydown = e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); turn(d * step); } };
+}
+knob($('tuner'), d => tune(at + d / 30), 15);
+knob($('volume'), d => { level = clamp(level + d / 270, 0, 1); band.volume(level); show(); }, 13.5);
+
+// ---------- Programmes ----------
+// One bar of the music as dots: the same patterns that the sound is made from
+function dots(p) {
+  let out = `<rect class="head" x="0" y="-.1" width="1" height="6.2" rx=".3"/>`;
+  out += p.pad > .3 ? `<rect x=".2" y=".36" width="15.6" height=".28" rx=".14"/>` : Array.from({ length: 16 }, (_, i) => `<circle cx="${i + .5}" cy=".5" r=".07"/>`).join('');
+  ['keys', 'bass', 'snare', 'kick', 'hat'].forEach((k, y) => { for (let i = 0; i < 16; i++) out += `<circle cx="${i + .5}" cy="${y + 1.5}" r="${p[k] ? { x: .36, o: .2 }[p[k][i]] || .07 : .07}"/>`; });
+  return `<svg class="dots" viewBox="0 0 16 6" aria-hidden="true">${out}</svg>`;
+}
 for (const p of programmes) {
-  const li = document.createElement('li'), hours = p.to - p.from;
-  li.style.setProperty('--hours', hours);
-  li.innerHTML = `
-    <button class="row" type="button" aria-expanded="false" aria-controls="${p.id}">
-      <time>${clock(p.from)}</time><b>${p.name}</b>
-      <svg viewBox="0 0 100 ${hours * 6}" preserveAspectRatio="none" aria-hidden="true"></svg>
-    </button>
-    <div class="more" id="${p.id}"><div>
-      <p>${p.about}<br><br>With ${p.host}, ${clock(p.from)} to ${clock(p.to)} every day.</p>
-      <table aria-label="Played last time">${p.songs.map(s => `<tr>${s.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>
-    </div></div>`;
-  li.querySelector('b').style.fontVariationSettings = cut(p.loud);
-  // One bar for every ten minutes: how loud it was
-  const svg = li.querySelector('svg');
-  for (let i = 0; i < hours * 6; i++) {
-    const w = clamp(p.loud * 78 + (wobble(p.from * 6 + i) - .4) * (14 + p.loud * 34), 2.5, 100);
-    svg.insertAdjacentHTML('beforeend', `<rect x="${100 - w}" y="${i + .16}" width="${w}" height=".62" data-t="${p.from + i / 6}"/>`);
-  }
-  const row = li.querySelector('.row');
-  row.onclick = () => {
-    const opening = !li.classList.contains('open');
-    list.querySelectorAll('.open').forEach(o => { o.classList.remove('open'); o.querySelector('.row').setAttribute('aria-expanded', false); });
-    li.classList.toggle('open', opening);
-    row.setAttribute('aria-expanded', opening);
-    if (opening) tune(p);
+  const li = p.li = document.createElement('li');
+  li.innerHTML = `<div class="row">
+      <time>${clock(p.from)} to ${clock(p.to)}<em></em></time>
+      <div class="words"><h3><button type="button" aria-expanded="false" aria-controls="${p.id}">${p.name}</button></h3><p>${p.about} With ${p.host}.</p></div>
+      ${dots(p)}
+      <button class="round" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+    </div>
+    <div class="more" id="${p.id}"><div><table><caption>Played last time</caption>${p.songs.map(s => `<tr>${s.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table></div></div>`;
+  const name = li.querySelector('h3 button');
+  name.onclick = () => name.setAttribute('aria-expanded', li.classList.toggle('open'));
+  li.querySelector('.round').onclick = () => {
+    if (band.on && current === p) return stop();
+    live = p === programmeAt(hourNow()); at = live ? hourNow() : p.from + .5; current = p; start();
   };
-  p.li = li;
-  list.append(li);
+  $('programmes').append(li);
 }
 
-const mark = document.createElement('i');
-mark.id = 'clock';
-function tick() {
-  const h = hourNow(), p = live();
-  mark.style.top = `calc((${h} - ${p.from}) * 100% / ${p.to - p.from})`;
-  p.li.querySelector('.row').append(mark);
-  list.querySelectorAll('rect').forEach(r => r.classList.toggle('later', +r.dataset.t > h));
-  if (followLive && current !== p) { current = p; show(); if (band.on) band.play(p); }
+// ---------- The loudspeaker: bass moves the middle, treble moves the edge ----------
+const RINGS = 13, energy = Array(RINGS + 1).fill(0), peak = [], grille = $('grille'), ink = grille.getContext('2d');
+function speaker() {
+  const size = grille.clientWidth * devicePixelRatio; if (!size) return;
+  if (grille.width !== Math.round(size)) grille.width = grille.height = Math.round(size);
+  const c = grille.width / 2, gap = c / (RINGS + .75);
+  ink.clearRect(0, 0, grille.width, grille.height);
+  for (const [color, shift] of [['#ffffff', gap * .07], ['#1b1816', 0]]) {
+    ink.fillStyle = color; ink.beginPath();
+    for (let k = 0; k <= RINGS; k++) {
+      const n = k ? k * 6 : 1, r = gap * (.27 + .19 * energy[k]);
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 - Math.PI / 2, x = c + Math.cos(a) * k * gap, y = c + Math.sin(a) * k * gap + shift; ink.moveTo(x + r, y); ink.arc(x, y, r, 0, 7); }
+    }
+    ink.fill();
+  }
 }
 
-document.fonts.load('400 20px Archivo').then(() => { show(); tick(); setInterval(tick, 20000); });
-addEventListener('resize', () => { fit(); run(); });
+const wave = $('wave'), pen = wave.getContext('2d');
+let spectrum, curve, reach = .1, running = false;
+function listen() {
+  const m = band.meter, on = band.on && m;
+  if (on) {
+    spectrum ||= new Uint8Array(m.frequencyBinCount); curve ||= new Uint8Array(1024);
+    m.getByteFrequencyData(spectrum);
+    const bin = f => Math.round(f / (m.context.sampleRate / 2) * spectrum.length);
+    for (let k = 0; k <= RINGS; k++) {
+      const a = bin(45 * 200 ** (k / (RINGS + 1))), b = Math.max(a + 1, bin(45 * 200 ** ((k + 1) / (RINGS + 1))));
+      let v = 0; for (let j = a; j < b; j++) v = Math.max(v, spectrum[j] / 255);
+      peak[k] = Math.max(.12, (peak[k] || 0) * .996, v);
+      const want = (v / peak[k]) ** 3;
+      energy[k] += (want - energy[k]) * (want > energy[k] ? .5 : .14);
+    }
+    const head = current.li.querySelector('.head'); if (!calm.matches) head.setAttribute('x', Math.max(0, band.column));
+  } else energy.forEach((e, k) => energy[k] = e < .004 ? 0 : e * .85);
+  if (!document.body.classList.contains('away') && !(calm.matches && on)) speaker();
+
+  if (wave.clientWidth && document.body.classList.contains('away')) {
+    const w = wave.width = wave.clientWidth * devicePixelRatio, h = wave.height = wave.clientHeight * devicePixelRatio;
+    pen.strokeStyle = '#f7f3ea'; pen.lineWidth = 2 * devicePixelRatio; pen.beginPath();
+    if (on) { m.getByteTimeDomainData(curve); let top = .06; for (const c of curve) top = Math.max(top, Math.abs(c / 128 - 1)); reach = Math.max(top, reach * .98); for (let i = 0; i < 1024; i += 2) pen.lineTo(i / 1023 * w, h / 2 + (curve[i] / 128 - 1) / reach * (h / 2 - 3)); }
+    else { pen.moveTo(0, h / 2); pen.lineTo(w, h / 2); }
+    pen.stroke();
+  }
+  if (on || energy.some(Boolean)) requestAnimationFrame(listen); else running = false;
+}
+function run() { if (!running) { running = true; requestAnimationFrame(listen); } }
+
+// The small player takes over when the radio has scrolled out of sight
+new IntersectionObserver(([e]) => {
+  document.body.classList.toggle('away', !e.isIntersecting);
+  $('player').classList.toggle('kept', !e.isIntersecting && (band.on || $('player').classList.contains('kept')));
+  run();
+}).observe($('radio'));
+
+setInterval(() => {
+  if (!live) return;
+  at = hourNow(); const p = programmeAt(at), changed = p !== current; current = p;
+  if (changed && band.on) band.play(p);
+  show();
+}, 20000);
+show(); speaker();
+addEventListener('resize', speaker);

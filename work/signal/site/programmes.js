@@ -1,4 +1,4 @@
-// The station's day. "loud" runs from 0 to 1 and sets both the sound level and the lettering.
+// The station's day. "loud" runs from 0 to 1 and sets the sound level.
 // Music: beats per minute, a chord for every bar (semitones above the root) and one pattern per instrument.
 // In a pattern each character is a sixteenth note: x is a hit, o is a soft hit.
 const programmes = [

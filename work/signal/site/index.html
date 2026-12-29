@@ -3,63 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f1efec">
-<title>Signal, radio from Jönköping</title>
-<meta name="description" content="Signal is an independent radio station. Seven programmes, day and night.">
+<meta name="theme-color" content="#ee4426">
+<title>Signal, a radio station in Jönköping</title>
+<meta name="description" content="Signal is a radio station in Jönköping. Music and talk day and night, on 98.4 FM and on this page.">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <a href="#top" class="name">Signal</a>
-  <nav aria-label="Main"><a href="#day">Schedule</a><a href="#listen">How to listen</a><a href="#people">People</a></nav>
-</header>
-
 <main id="top">
 <section class="air">
-  <h1><button id="title" type="button"></button></h1>
-  <div class="below">
-    <p id="now"></p>
-    <p id="about"></p>
+  <header>
+    <a href="#top" class="name">Signal</a>
+    <nav aria-label="Main"><a href="#today">Programmes</a><a href="#listen">How to listen</a><a href="#people">People</a></nav>
+  </header>
+
+  <div class="intro">
+    <h1>Signal is a radio station in Jönköping</h1>
+    <div>
+      <p>Music and talk, day and night, on 98.4&nbsp;FM. You can also listen here.</p>
+      <button id="go" class="pill" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>Listen live</span></button>
+    </div>
   </div>
+
+  <div class="table">
+    <div class="radio" id="radio">
+      <i class="antenna"></i><i class="handle"></i>
+      <div class="grille"><canvas id="grille" aria-hidden="true"></canvas></div>
+      <div class="print"><b>Signal</b><span id="lamp">On air</span></div>
+      <div class="glass">
+        <p id="show" class="show"></p>
+        <p id="when"></p>
+        <div class="scale" id="scale"><i id="needle"></i></div>
+        <input id="dial" type="range" min="0" max="24" step=".05" aria-label="Tune through the day">
+      </div>
+      <div class="controls">
+        <div><button id="power" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><span id="powerword">Play</span></div>
+        <div><div class="knob" id="volume" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><i></i></div><span>Volume</span></div>
+        <div class="big"><div class="knob" id="tuner" role="slider" tabindex="0" aria-label="Tuning" aria-valuemin="0" aria-valuemax="24"><i></i></div><span>Tuning</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="hint">The dial is the day. Turn it to hear a programme you missed.</p>
 </section>
 
-<section id="day" class="day">
+<section id="today" class="today">
   <div class="lead">
-    <h2>Loud at eight, quiet at three</h2>
-    <p>Every name is set as loud as the programme sounds. Pick one to hear it and see what was played.</p>
+    <h2>Today on Signal</h2>
+    <p>The dots are one bar of each programme, from the long tones at the top to the hi-hat at the bottom. Press play to hear it.</p>
   </div>
-  <ol id="schedule"></ol>
+  <ol id="programmes"></ol>
 </section>
 
 <section id="listen" class="listen">
   <h2>Three ways to listen</h2>
   <ul>
-    <li><b>98.4</b><span>FM in Jönköping and Huskvarna. An ordinary kitchen radio is enough.</span></li>
-    <li><b>Here</b><span>Press the big name at the top of this page. There is nothing to install.</span></li>
-    <li><b>Door</b><span>The studio has a window to the street and a loudspeaker outside it. Come by.</span></li>
+    <li>
+      <svg viewBox="0 0 320 220" aria-hidden="true"><path d="M236 72 268 14" stroke="#141312" stroke-width="4"/><rect x="50" y="70" width="220" height="118" rx="12" fill="#ee4426"/><circle cx="112" cy="129" r="40" fill="#141312"/><rect x="172" y="92" width="78" height="30" rx="3" fill="#f7f3ea"/><path d="M216 92v30" stroke="#ee4426" stroke-width="4"/><circle cx="188" cy="154" r="13" fill="#f7f3ea"/><circle cx="234" cy="154" r="13" fill="#f7f3ea"/><path d="M30 190h260" stroke="#141312" stroke-width="4"/></svg>
+      <h3>98.4 FM</h3><p>In Jönköping and Huskvarna. An ordinary kitchen radio is enough.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 320 220" aria-hidden="true"><rect x="112" y="14" width="96" height="176" rx="14" fill="#141312"/><rect x="120" y="24" width="80" height="156" rx="6" fill="#ee4426"/><circle cx="160" cy="94" r="24" fill="#f7f3ea"/><path d="m153 82 20 12-20 12z" fill="#141312"/><path d="M134 150h52M134 162h34" stroke="#f7f3ea" stroke-width="4"/><path d="M30 190h260" stroke="#141312" stroke-width="4"/></svg>
+      <h3>This page</h3><p>Press play on the radio. There is nothing to install and no account to make.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 320 220" aria-hidden="true"><rect x="64" y="34" width="112" height="112" fill="#141312"/><path d="M72 42h44v96H72zM124 42h44v96h-44z" fill="#ffcf8a"/><circle cx="146" cy="104" r="13" fill="#141312"/><path d="M126 138c0-26 40-26 40 0z" fill="#141312"/><path d="M200 62h14l44-26v72l-44-26h-14z" fill="#ee4426"/><path d="M176 62h24M176 98h24" stroke="#141312" stroke-width="4"/><path d="M30 190h260" stroke="#141312" stroke-width="4"/></svg>
+      <h3>The window</h3><p>The studio faces the street and has a loudspeaker outside. Come by and wave.</p>
+    </li>
   </ul>
 </section>
 
 <section id="people" class="people">
-  <h2>People</h2>
+  <h2>Nine people make it</h2>
   <div>
-    <p>Signal is run by nine people who all have other jobs. Nobody chooses music for anybody else, and there is no list of songs that must be played.</p>
-    <p>Do you want an hour of your own? Leave a message about what you would play first. We keep one night a month free for people who have never been on the radio.</p>
+    <p>All of them have other jobs. Nobody chooses music for anybody else, and there is no list of songs that must be played.</p>
+    <p>Do you want an hour of your own? Leave a message about what you would play first. One night a month is free for people who have never been on the radio.</p>
     <p><a href="tel:+46701740634">070-174 06 34</a></p>
   </div>
 </section>
 </main>
 
-<footer>
-  <p>Signal is a fictional station, and all of its music is generated in your browser. Concept website by <a href="../../../">Haoan Shi</a>.</p>
-</footer>
+<footer><p>Signal is a fictional station, and all of its music is generated in your browser. Concept website by <a href="../../../">Haoan Shi</a>.</p></footer>
 
-<div class="player" role="group" aria-label="Player">
-  <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg></button>
+<div class="player" id="player" role="group" aria-label="Player">
+  <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   <p id="playing"></p>
   <canvas id="wave" aria-hidden="true"></canvas>
-  <label>Volume <input id="volume" type="range" min="0" max="100" value="70"></label>
+  <a href="#top">Show the radio</a>
 </div>
 
 <script src="programmes.js"></script>
