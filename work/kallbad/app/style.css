@@ -1,0 +1,69 @@
+@font-face { font-family: Schibsted; src: url(../../fonts/schibsted-grotesk.woff2); font-weight: 400 900; font-display: swap; }
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  --water: #dbe7ec;
+  background: var(--water);
+  color: #0c2a33;
+  font: 400 17px/1.35 Schibsted, sans-serif;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 32px 40px 28px;
+  transition: background .6s;
+}
+header { display: flex; justify-content: space-between; }
+header strong { font-weight: 600; }
+
+main { display: grid; grid-template-columns: 1fr auto; gap: 40px; min-height: 0; }
+.now { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 5vh; }
+h1 { font-size: 30px; font-weight: 500; letter-spacing: -.02em; }
+#water {
+  font-size: min(56vh, 35vw);
+  line-height: .86;
+  letter-spacing: -.07em;
+  margin: .02em 0 .1em -.05em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+dl { display: flex; gap: 56px; }
+dt { opacity: .82; }
+dd { margin: 0; font-weight: 500; }
+
+.lake { position: relative; height: 100%; aspect-ratio: 300 / 560; margin-right: 110px; align-self: center; max-height: 76vh; }
+.lake svg { width: 100%; height: 100%; display: block; }
+#shore { fill: #0c2a33; }
+#island { fill: var(--water); transition: fill .6s; }
+.lake button {
+  position: absolute; transform: translateY(-50%);
+  border: 0; background: none; color: inherit; font: inherit; white-space: nowrap;
+  padding: 6px 12px; cursor: pointer; opacity: .82;
+}
+.lake button.west { transform: translate(-100%, -50%); }
+.lake button[aria-pressed=true] { opacity: 1; font-weight: 700; }
+.lake button:hover { opacity: 1; }
+
+.year { display: grid; grid-template-columns: repeat(12, 1fr); border-top: 1.5px solid; }
+.year button {
+  border: 0; background: none; color: inherit; font: inherit; text-align: left;
+  padding: 14px 0 6px; min-height: 44px; cursor: pointer; opacity: .82; position: relative;
+}
+.year button[aria-pressed=true] { opacity: 1; font-weight: 700; }
+.year button[aria-pressed=true]::before { content: ""; position: absolute; left: 0; right: 14px; top: -1.5px; height: 6px; background: currentColor; }
+button:focus-visible { outline: 2px solid; outline-offset: 2px; }
+
+@media (max-width: 700px) {
+  html, body { height: auto; }
+  body { padding: 24px 22px; display: block; font-size: 16px; }
+  main { display: block; }
+  .now { min-height: calc(100svh - 150px); padding-bottom: 28px; }
+  h1 { font-size: 26px; }
+  #water { font-size: 60vw; }
+  dl { justify-content: space-between; gap: 12px; }
+  .lake { height: auto; width: 56vw; max-height: none; margin: 150px auto 120px; }
+  .year { position: sticky; bottom: 0; background: var(--water); transition: background .6s; margin-inline: -22px; padding-inline: 22px; }
+  .year button { text-align: center; }
+  .year button[aria-pressed=true]::before { right: 0; }
+  .year span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
